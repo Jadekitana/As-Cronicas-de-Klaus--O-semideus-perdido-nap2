@@ -1,0 +1,198 @@
+def escolher_opcao(opcoes):
+    """Mostra as opções e retorna a escolha do jogador (índice 1..n)."""
+    for i, opcao in enumerate(opcoes, start=1):
+        print(f"{i}. {opcao['texto']}")
+    resp = input("Escolha: ")
+    while not resp.isdigit() or int(resp) < 1 or int(resp) > len(opcoes):
+        resp = input("Escolha inválida. Digite novamente: ")
+    return int(resp)
+
+capitulos = {
+    # CAPÍTULO 1 – O ATAQUE À VILA
+    "inicio": {"texto": ("Ano 1324 do Calendário Solar.\n"
+                         "Yllyria era uma vila escondida entre montanhas nevadas e florestas profundas, onde o sol mal tocava o chão.As casas de pedra e madeira, cobertas por telhados de palha e musgo, tremiam sob os ventos gelados vindos do norte. Mesmo no inverno mais duro, era uma comunidade orgulhosa, onde cada homem, mulher e criança sabia o valor da caça, da colheita e da sobrevivência.\n"
+                         "Naquela noite realizava-se o Festival da Colheita. No centro da vila, uma grande fogueira ardia, lançando fagulhas douradas no ar frio. Anciãos cantavam canções antigas para agradecer aos deuses pela fartura; crianças dançavam ao redor do fogo; o aroma de assados e pão recém-feito misturava-se à fumaça e ao incenso dos templos. Por um momento, parecia que nada poderia perturbar a paz.\n"
+                         "Entre os jovens, um se destacava: Klaus. Aos dezenove anos, era alto e de corpo forte, acostumado às trilhas longas e perigosas da floresta. Cabelos castanhos caíam até os ombros; seus olhos cinzentos, quase metálicos, refletiam a luz da fogueira de um modo inquietante. Vestia calça de couro simples, botas gastas e uma capa de pele para se proteger do frio. À cintura trazia a faca de caça herdada do pai adotivo; nas costas, o arco que o tornara um dos melhores caçadores da região.\n"
+                         "Criado por Dianna, sua mãe adotiva, Klaus nunca soube quem eram seus pais verdadeiros. O ferreiro que o criara morrera quando ele tinha dez anos, e desde então ele sustentava a si e à mãe caçando nas partes mais profundas da floresta, onde outros homens não ousavam entrar. Alguns o chamavam de corajoso, outros de imprudente. Mas naquela noite Klaus sentia algo diferente — um peso no ar, como se os próprios deuses observassem.\n"
+                         "Primeiro, foram os cães que pararam de brincar e começaram a uivar para a mata. Depois, o riso das crianças cessou, e um silêncio pesado caiu sobre a praça. Do escuro entre as árvores, olhos flamejantes surgiram. O ataque foi repentino. Lobos gigantescos, maiores que qualquer caçador já vira, irromperam pelos portões. Um ogro de pele de pedra esmagou a paliçada como se fosse feita de gravetos. Do céu, aves deformadas desceram em mergulhos mortais, suas asas lançando faíscas no air. O festival da colheita transformou-se em gritos, correria, chamas.\n"
+                         "Instintivamente, Klaus agarrou o arco. Sua primeira flecha perfurou o olho de um dos lobos, mas outros dois avançaram sobre ele. Ao recuar para proteger Dianna, um estrondo ecoou atrás da antiga capela. Entre os escombros, algo brilhou: um medalhão prateado quebrado, enterrado sob pedras queimadas. Ao tocá-lo, uma onda de calor atravessou seu peito. Visões tomaram sua mente: guerreiros de armaduras douradas, deuses em campos de batalha, monstros rasgando o céu.\n"
+                         "Por um instante, viu a si mesmo no meio daquela guerra, como se fosse mais do que um simples caçador.\n"
+                         "Quando voltou a si, o medalhão ardia em sua mão. E em meio às chamas da vila, Klaus entendeu: sua vida comum havia acabado...\n"
+                         "Diante desse dilema, o que você faz?"),
+        "opcoes": [{"texto": "Continua lutando com os lobos para proteger os aldeões e sua mãe da tragédia eminente", "proximo": "cap1_lutar"},
+                   {"texto": "Correr até a capela e seguir a força do medalhão, deixando Dianna por um instante.", "proximo": "cap1_capela"},], },
+#LUTAR
+    "cap1_lutar": {"texto": ("A batalha é intensa. Flechas voam, lobos avançam, e a força estranha do medalhão guia seus movimentos. Dianna observa assustada, em meio ao caos, um guerreiro misterioso surge entre as sombras e oferece ajuda."),
+        "opcoes": [{"texto": "Aceitar a ajuda do guerreiro misterioso, sabendo que juntos podem conter os monstros.", "proximo": "cap1_lutar_aliado"},
+                   {"texto": "Recusar ajuda e continuar sozinho, confiando apenas em sua habilidade e na força recém-descoberta do medalhão.", "proximo": "cap1_lutar_solo"},],},
+
+    "cap1_lutar_aliado": {"texto": ("Vocês expulsam os monstros juntos. O guerreiro aponta uma passagem secreta para ruínas antigas, enquanto a vila ainda sofre com os feridos..\n"
+                          "Após a batalha, o guerreiro revela uma passagem secreta para ruínas antigas.\n"
+                          "Quer segui-la agora ou ajudar os feridos?"),
+        "opcoes": [{"texto": "Seguir para as ruínas imediatamente, seguindo a curiosidade e o chamado do medalhão.", "proximo": "cap2_ruinas"},
+                   {"texto": "Ajudar os feridos primeiro, garantindo a sobrevivência de quem ficou para trás antes de explorar mais", "proximo": "cap2_vila"},],},
+
+    "cap1_lutar_solo": {"texto": ("Lutando sozinho, você salva alguns aldeões, mas fica gravemente ferido e desmaia. Ao acordar, encontra uma cabana misteriosa no bosque, com uma voz feminina chamando seu nome.\n"),
+        "opcoes": [{"texto": "Seguir a voz, confiando que ela pode guiá-lo a algo maior.", "proximo": "cap2_bosque"},
+                   {"texto": "Ignorar e tentar sair da cabana, arriscando enfrentar o desconhecido por conta própria.", "proximo": "cap2_fuga_bosque"},],},
+
+    "cap1_capela": {"texto": ("Você corre para a floresta. O medalhão pulsa e abre dois caminhos.\n"
+                    "Uma trilha iluminada leva a um templo, outra sombria leva a uma caverna.\n"
+                    "Por onde vai?"),
+        "opcoes": [{"texto": "Seguir o templo iluminado, sentindo que algo sagrado o espera.", "proximo": "cap2_templo"},
+                   {"texto": "Explorar a caverna sombria, atraído pelo mistério e pela promessa de poder.", "proximo": "cap2_caverna"},],},
+
+    # CAPÍTULO 2 – CONSEQUÊNCIAS INICIAIS
+    "cap2_ruinas": {"texto": ("Nas ruínas você encontra inscrições sobre um semideus chamado Klaus.\n"
+                              "Um espírito guardião aparece exigindo uma prova.\n"
+                              "Como responder?"),
+        "opcoes": [{"texto": "Aceitar o desafio do guardião, disposto a provar seu valor e aprender sobre sua origem.", "proximo": "cap3_desafio_guardiao"},
+                   {"texto": "Atacar o guardião antes, confiando que sua força e o medalhão são suficientes para vencer.", "proximo": "cap3_ataca_guardiao"},],},
+
+    "cap2_vila": {"texto": ("Você ajuda os feridos. Um mensageiro fala de um exército vindo.\n"
+                            "Quer organizar a defesa ou partir para avisar o reino?"),
+        "opcoes": [{"texto": "Organizar a defesa da vila, tornando-se líder e estrategista na proteção de seu povo.", "proximo": "cap3_defesa_vila"},
+                   {"texto": "Partir para avisar o reino, levando notícias cruciais sobre a ameaça iminente.", "proximo": "cap3_avisar_reino"},],},
+
+    "cap2_bosque": {"texto": ("Você segue a voz e encontra Elyra, uma guerreira.\n"
+                              "Ela oferece guiá-lo até um antigo oráculo. Aceita?"),
+        "opcoes": [{"texto": "Aceitar a guia de Elyra, confiando que sua experiência o levará a respostas importantes.", "proximo": "cap3_oraculo"},
+                   {"texto": "Recusar e seguir sozinho, arriscando se perder, mas mantendo total autonomia.", "proximo": "cap3_sozinho"},],},
+
+    "cap2_fuga_bosque": {"texto": ("Você sai da cabana e cai numa emboscada de bandidos.\n"
+                                   "Eles querem o medalhão. O que faz?"),
+        "opcoes": [{"texto": "Lutar contra os bandidos, arriscando sua vida mas mantendo o medalhão.", "proximo": "cap3_luta_bandidos"},
+                   {"texto": "Entregar o medalhão, tentando salvar sua pele, mas aceitando que seu destino agora está incerto.", "proximo": "cap3_entrega_bandidos"},],},
+
+    "cap2_templo": {"texto": ("O templo está cheio de runas brilhantes.\n"
+                              "Uma estátua com um cálice nas mãos parece esperar algo.\n"
+                              "Quer colocar o medalhão no cálice ou explorar o templo?"),
+        "opcoes": [{"texto": "Colocar o medalhão no cálice, seguindo o chamado do poder ancestral.", "proximo": "cap3_desperta_poder"},
+                   {"texto": "Explorar o templo primeiro, procurando por segredos antigos antes de qualquer ação.", "proximo": "cap3_explora_templo"},],},
+
+    "cap2_caverna": {"texto": ("A caverna sombria leva a uma entidade que oferece poder em troca de lealdade.\n"
+                               "Você aceita o pacto ou tenta escapar?"),
+        "opcoes": [{"texto": "Aceitar o pacto, assumindo o risco de se submeter à entidade em troca de força.", "proximo": "cap3_pacto"},
+                   {"texto": "Tentar escapar, confiando que ainda pode controlar seu destino sem se submeter.", "proximo": "cap3_escapar_caverna"},],},
+
+    # CAPÍTULO 3 – DESENVOLVIMENTO (caminhos diferentes)
+    "cap3_desafio_guardiao": {"texto": ("Você aceita o desafio do guardião. Ele apresenta enigmas antigos sobre sua origem e seu destino, testando sua coragem, inteligência e coração. Cada resposta correta faz o medalhão vibrar mais forte, preenchendo seu corpo com uma energia desconhecida, quase divina..\n"
+                                        "Seguir para o altar central ou voltar à vila?"),
+        "opcoes": [{"texto": "Ir ao altar central, sentindo que ali encontrará respostas definitivas sobre quem você realmente é.", "proximo": "cap4_revelacao"},
+                   {"texto": "Voltar à vila com o conhecimento adquirido, compartilhando com seu povo a proteção e os segredos que descobriu..", "proximo": "cap4_heroi_vila"},],},
+
+   "cap3_ataca_guardiao": {"texto": ("Impaciente, você decide atacar o guardião. Mas ele é incrivelmente poderoso, e sua força não é suficiente. Você é gravemente ferido; o medalhão emite um último brilho intenso, projetando visões de seu potencial e de sua missão inacabada.\n"
+            "A última visão é do medalhão brilhando,você não sobrevive à investida. O silêncio das ruínas consome tudo.\n"
+            "Fim."),
+        "opcoes": [],},
+
+    "cap3_defesa_vila": {"texto": ("Você organiza a defesa da vila. O povo se inspira em sua coragem e suas táticas salvam muitos aldeões. O exército inimigo recua diante da determinação de Yllyria.\n"
+                                   "Quer liderar como comandante ou ir atrás do portal?"),
+        "opcoes": [{"texto": "Liderar a vila como comandante, assumindo responsabilidade total sobre a proteção de seu povo.", "proximo": "cap4_comandante"},
+                   {"texto": "Investigar o portal sozinho, atraído pelo chamado do medalhão e pelo desejo de compreender os mistérios além da vila.", "proximo": "cap4_portal"},],},
+
+    "cap3_avisar_reino": {"texto": ("Você cavalga velozmente até o reino, enfrentando perigos pelo caminho. O rei ouve sua mensagem e oferece um exército pronto para marchar.\n"
+                                    "Aceita comandar ou apenas entregar a mensagem?"),
+        "opcoes": [{"texto": "Aceitar comandar o exército, liderando homens em batalha e enfrentando monstros com coragem e estratégia.", "proximo": "cap4_exercito"},
+                   {"texto": "Entregar a mensagem e seguir sozinho, evitando responsabilidades políticas e mantendo sua liberdade", "proximo": "cap4_solitario"},],},
+
+    "cap3_oraculo": {"texto": ("No oráculo, visões do seu passado e futuro se entrelaçam. Você percebe seu sangue divino e o papel que pode ter entre deuses e homens.\n"
+                               "Quer aceitar seu destino de semideus ou rejeitá-lo?"),
+        "opcoes": [{"texto": "Aceitar seu destino de semideus, abraçando seus poderes e responsabilidades.", "proximo": "cap4_semideus"},
+                   {"texto": "Rejeitar o destino divino, mantendo-se humano e livre de pressões sobrenaturais.", "proximo": "cap4_humano"},],},
+
+    "cap3_sozinho": {"texto": ("Você segue sozinho e se perde no pântano.\n"
+                               "Um espírito oferece saída em troca de lembranças preciosas, fragmentos da sua própria história.\n"
+                               "Aceitar ou recusar?"),
+        "opcoes": [{"texto": "Aceitar a troca, libertando-se, mas perdendo partes importantes de sua memória e identidade.", "proximo": "cap4_sem_memorias"},
+                   {"texto": "Recusar, enfrentando a possibilidade de se perder para sempre no pântano, mas mantendo sua essência intacta", "proximo": "cap4_perdido"},],},
+
+    "cap3_luta_bandidos": {"texto": ("Você derrota os bandidoscom facilidade e ganha um mapa secreto.\n"
+                                     "Seguir o mapa ou voltar para vila?"),
+        "opcoes": [{"texto": "Seguir o mapa, em busca de tesouros e segredos que fortalecerão sua jornada.", "proximo": "cap4_tesouro"},
+                  {"texto": "Voltar à vila, agora como um herói que sobreviveu à ameaça e carrega experiências valiosas.", "proximo": "cap4_heroi_vila"},],},
+
+    "cap3_entrega_bandidos": {"texto": ("Você entrega o medalhão. Os bandidos riem e desaparecem nas sombras, deixando você desarmado e vulnerável..\n"
+                                        "Sem o medalhão,seu destino permanece incerto, e a vida segue sem grandes conquistas sobrenaturais.. Fim."),
+        "opcoes": [],},
+
+    "cap3_desperta_poder": {"texto": ("AAo colocar o medalhão no cálice, um poder ancestral desperta. Uma voz ressoa dentro de sua mente, oferecendo forças incomparáveis e uma ligação direta com deuses antigos.\n"
+            "Seguir a voz dos deuses ou resistir a ela?"),
+        "opcoes": [{"texto": "Seguir a voz dos deuses, aceitando a conexão e responsabilidades que ela traz.", "proximo": "cap4_semideus"},
+                   {"texto": "Resistir, mantendo sua vontade própria e autonomia frente à tentação do poder absoluto.", "proximo": "cap4_resistencia"},],},
+
+    "cap3_explora_templo": {
+        "texto": ("Você encontra inscrições e aprende segredos antigos.\n"
+                  "Um portal se abre diante de você,exalando energia mística.\n"
+                  "Entrar ou ficar?"),
+        "opcoes": [{"texto": "Entrar no portal, aventurando-se em um novo mundo cheio de desafios e mistérios.", "proximo": "cap4_portal"},
+                   {"texto": "Ficar e estudar mais, aprofundando-se nos conhecimentos antigos antes de qualquer passo arriscado.", "proximo": "cap4_estudo"},],},
+
+    "cap3_pacto": {"texto": ("Você aceita o pacto. Uma marca surge em seu braço.\n"
+                             "A entidade o envia para uma missão sombria."),
+        "opcoes": [ {"texto": "Cumprir a missão, mergulhando na escuridão para cumprir ordens da entidade e ganhar poder.", "proximo": "cap4_sombra"},
+                    {"texto": "Trair a entidade, tentando escapar das correntes do pacto, mas assumindo riscos enormes.", "proximo": "cap4_trai"},],},
+
+    "cap3_escapar_caverna": {"texto": ("Você escapa por pouco. Encontra um antigo sábio que fala do seu sangue divino.\n"
+                                       "Quer ouvir mais ou ignorá-lo?"),
+        "opcoes": [{"texto": "Ouvir mais, permitindo que ele revele segredos que podem mudar seu destino.", "proximo": "cap4_semideus"},
+                   {"texto": "Ignorá-lo, seguindo sozinho e mantendo seu caminho livre, porém mais perigoso e incerto.", "proximo": "cap4_solitario"},], },
+
+    # CAPÍTULO 4 – FINAIS / CONTINUAÇÕES
+    "cap4_revelacao": { "texto": ("No altar central, o medalhão brilha com intensidade divina. Você descobre que é filho de um deus antigo. As ruínas tremem ao seu redor e uma aura dourada envolve seu corpo. Você ascende como guardião das ruínas, sentindo o poder percorrer cada fibra do seu ser, tornando-se um protetor eterno do conhecimento perdido.Fim...\n"),
+        "opcoes": [],},
+
+    "cap4_heroi_vila": {"texto": ("Você retorna à vila como um herói. Seu povo o observa com admiração, sem nunca descobrir o verdadeiro poder que você descobriu. Você se torna líder, sábio e respeitado, vivendo entre aqueles que ama, carregando segredos que só você conhece.Fim...\n"),
+        "opcoes": [],},
+
+    "cap4_comandante": {"texto": ("Sob seu comando, a vila resiste aos ataques e novas ameaças. Cada decisão sua salva vidas e inspira coragem. Seu nome se espalha entre aldeias vizinhas, tornando-se símbolo de bravura e estratégia militar, um herói mortal lembrado por gerações.Fim...\n"),
+        "opcoes": [],},
+
+    "cap4_portal": {"texto": ("Ao atravessar o portal, você desaparece da vila e do mundo que conhecia. Novos mundos, perigos e aventuras o aguardam, e seu nome se torna lenda entre aqueles que ouvirão falar das histórias de Klaus, o viajante entre mundos.Fim...\n"),
+        "opcoes": [],},
+
+    "cap4_exercito": {"texto": ("Você comanda o exército do rei e enfrenta monstros e forças sobrenaturais. Durante a batalha, o poder divino do medalhão desperta em você, transformando a guerra em uma lenda épica de coragem e estratégia, lembrada por séculos.Fim.."),
+        "opcoes": [],},
+
+    "cap4_solitario": {"texto": ("Você segue sozinho pelo mundo, sempre em movimento, evitando responsabilidades e destinos impostos. Vive aventuras e perigos, mas sua história é marcada por solidão e liberdade, com o peso de escolhas e segredos sobre seus ombros.Fim...\n"),
+        "opcoes": [],},
+
+    "cap4_semideus": {"texto": ("Aceitando seu destino divino, você se torna um elo entre deuses e homens. Lidera guerras, protege mortais e aprende a equilibrar poder e responsabilidade. Sua vida é uma saga de desafios épicos e conquistas sobrenaturais, gravada na memória dos mundos.Fim...\n"),
+        "opcoes": [],},
+
+    "cap4_humano": {"texto": ("Você rejeita o destino divino e retorna à vida mortal, experimentando alegrias, perdas e paixões humanas. Sem poderes, mas livre de pressões divinas, vive com intensidade cada momento, criando sua própria lenda entre mortais comuns.Fim..."),
+        "opcoes": [],},
+
+    "cap4_sem_memorias": {"texto": ("Você emerge do pântano sem memórias. O mundo parece estranho e desconhecido, mas você sente uma liberdade absoluta. Começa novamente, sem passado, sem destino definido, construindo uma nova identidade e um futuro incerto.Fim...\n"),
+        "opcoes": [],},
+
+    "cap4_perdido": {"texto": ("Perdido no pântano, a escuridão consome sua mente e corpo. Cada passo é confusão e cada suspiro é luta pela sobrevivência. Eventualmente, você se torna parte do próprio pântano, uma alma esquecida que ecoa entre os vapores e sombras.Fim...\n"),
+        "opcoes": [],},
+
+    "cap4_tesouro": {"texto": ("O mapa leva a um tesouro ancestral que reforça sua força e habilidades. Você se torna um aventureiro lendário, com fama e respeito, explorando mundos e ruínas antigas, sempre em busca de novas descobertas e desafios.Fim...\n"),
+        "opcoes": [],},
+
+    "cap4_resistencia": {"texto": ("Você resiste ao chamado dos deuses, mantendo sua vontade própria. Seu caminho é solitário, mas plenamente seu. As tentações e poderes sobrenaturais existem, mas você permanece independente, determinado a moldar seu destino sem interferência divina.Fim...\n"),
+        "opcoes": [],},
+
+    "cap4_estudo": {"texto": ("Você decide permanecer no templo, estudando segredos antigos. O conhecimento adquirido transforma sua mente e espírito. Torna-se um guardião sábio, capaz de proteger mistérios e guiar aqueles que buscam aprender, sem recorrer a combate ou poder bruto.Fim...\n" ),
+        "opcoes": [],},
+
+    "cap4_sombra": {"texto": ("Cumprindo a missão sombria da entidade, você se torna seu servo fiel. Seu corpo e mente são marcados pela escuridão, e cada vitória carrega um preço moral alto. Você sobrevive, mas sua humanidade está para sempre entrelaçada com sombras.Fim...\n"),
+        "opcoes": [],},
+    "cap4_trai": {"texto": ("Você trai a entidade, libertando-se do pacto sombrio. O preço é a perseguição incessante e o medo constante de retaliação. Livre, mas caçado, sua vida se torna uma fuga contínua, marcada pela astúcia e pela necessidade de se proteger de forças poderosas.Fimm...\n"),
+        "opcoes": [],},}
+
+def jogo():
+    cap_atual = "inicio"
+    while True:
+        cap = capitulos[cap_atual]
+        print("\n" + cap["texto"] + "\n")
+        if not cap["opcoes"]:
+            break
+        idx = escolher_opcao(cap["opcoes"])
+        cap_atual = cap["opcoes"][idx - 1]["proximo"]
+
+if __name__ == "__main__":
+    jogo()
+
